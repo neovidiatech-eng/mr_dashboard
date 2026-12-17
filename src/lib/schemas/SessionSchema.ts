@@ -9,7 +9,6 @@ const getBaseSession = (t: TFunc) => z.object({
   isGroup: z.boolean().optional().default(false),
   studentIds: z.array(z.string()).optional().default([]),
   maxStudents: z.string().optional(),
-  teacherId: z.string().min(1, t("validation.required")),
   courseId: z.string().min(1, t("validation.required")),
   description: z.string().optional(),
   notification_Time: z.string().optional(),

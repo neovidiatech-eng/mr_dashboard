@@ -7,7 +7,6 @@ export interface CreateSchedulePayload {
     studentIds?: string[];
     isGroup?: boolean;
     maxStudents?: string;
-    teacherId: string;
     courseId: string;
     title: string;
     description: string;
@@ -52,7 +51,6 @@ export interface CreateRecurringSchedulePayload {
     studentIds?: string[];
     isGroup?: boolean;
     maxStudents?: string;
-    teacherId: string;
     courseId: string;
     description: string;
     link: string;

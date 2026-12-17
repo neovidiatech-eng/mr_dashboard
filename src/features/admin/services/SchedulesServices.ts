@@ -35,7 +35,8 @@ export const createRecurringSchedule = async (scheduleData: CreateRecurringSched
         const value = scheduleData[key as keyof CreateRecurringSchedulePayload];
         if (value !== undefined) {
             if (Array.isArray(value)) {
-                value.forEach((v) => formData.append(key, String(v)));
+                const fieldName = key === "days" ? "days[]" : key;
+                value.forEach((v) => formData.append(fieldName, String(v)));
             } else {
                 formData.append(key, value as Blob | string);
             }

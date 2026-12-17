@@ -119,7 +119,6 @@ export default function Sessions() {
         // Single Session
         const isGroup = (data as any).isGroup;
         const singlePayload: any = {
-          teacherId: data.teacherId,
           courseId: data.courseId,
           title: data.title,
           notes: data.notes || "",
@@ -160,7 +159,6 @@ export default function Sessions() {
         const { formData } = data;
         const isGroup = (formData as any).isGroup;
         const batchPayload: any = {
-          teacherId: formData.teacherId,
           courseId: formData.courseId,
           notes: formData.notes || "",
           startTime: formData.startTime || "00:00",

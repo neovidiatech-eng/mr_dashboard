@@ -24,11 +24,10 @@ import {
 import CustomSelect from '../ui/CustomSelect';
 
 
-import { useTeacher } from '../../features/admin/hooks/useTeacher';
 import { useCourses } from '../../hooks/useCourses';
 
 import { Student } from '../../types/student';
-import { Teacher, DayOfWeek } from '../../types/scheduales';
+import { DayOfWeek } from '../../types/scheduales';
 import { Course } from '../../types/courses';
 
 import { useTranslation } from 'react-i18next';
@@ -86,7 +85,6 @@ export default function AddSessionModal({
       return aggregated;
     },
   });
-  const { data: instructors } = useTeacher({search: "", page: 1, limit: 1000});
   const { data: coursesdata } = useCourses(1, 1000);
 
   const singleSchema = getSessionSchema(t);
@@ -116,7 +114,6 @@ export default function AddSessionModal({
       isGroup: false,
       studentIds: [],
       maxStudents: '',
-      teacherId: '',
       courseId: '',
       title: '',
       description: '',
@@ -457,39 +454,6 @@ export default function AddSessionModal({
                 </div>
               )}
 
-              {/* Teacher */}
-              <div>
-                <label className="label">
-                  <Search className="w-3.5 h-3.5" />
-                  {t('instructor')}
-                </label>
-
-                <Controller
-                  name="teacherId"
-                  control={control}
-                  render={({ field }) => (
-                    <CustomSelect
-                      options={
-                        instructors?.teachers?.map(
-                          (teacher: Teacher) => ({
-                            value: String(teacher.id),
-                            label: teacher.user.name,
-                          })
-                        ) || []
-                      }
-                      value={field.value}
-                      onChange={field.onChange}
-                      placeholder={t('selectInstructor')}
-                    />
-                  )}
-                />
-
-                {errors.teacherId && (
-                  <p className="error-text">
-                    {errors.teacherId.message as string}
-                  </p>
-                )}
-              </div>
             </div>
 
             {/* Group Students Picker */}
