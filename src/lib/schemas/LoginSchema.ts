@@ -2,7 +2,11 @@ import { z } from "zod";
 
 export const getLoginSchema = (t: (key: string, options?: any) => string) => z.object({
   username: z.string()
-    .min(1, t("validation.required")),
+    .trim().min(1, t("validation.required"))
+    .refine((value) => value.includes('@')
+      ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+      : /^\+?[0-9][0-9\s().-]{5,18}$/.test(value), (value) =>
+        value.includes('@') ? t("validation.email") : t("validation.invalidPhone")),
   password: z.string()
     .min(8, "Password must be at least 8 characters and include uppercase, lowercase, number, and special character (@$!%*?&^#)")
     .regex(/[a-z]/, "Password must contain at least one lowercase letter")

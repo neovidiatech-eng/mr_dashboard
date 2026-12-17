@@ -5,11 +5,11 @@ export type StudentType = "online" | "onsite";
 
 export interface UserDetails {
   id: string;
-  email: string;
+  email: string | null;
   name: string;
   username: string;
   type?: StudentType;
-  phone: string;
+  phone: string | null;
   code_country: string;
   status: StudentStatus;
   confirmAt: string | null;

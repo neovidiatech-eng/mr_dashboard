@@ -13,7 +13,7 @@ const getBaseSession = (t: TFunc) => z.object({
   courseId: z.string().min(1, t("validation.required")),
   description: z.string().optional(),
   notification_Time: z.string().optional(),
-  link: z.string().url("Invalid Url"),
+  link: z.string().optional().or(z.literal('')),
   notes: z.string().optional(),
   language: z.string().min(1, t("validation.required")),
   video: z.any().optional(),
@@ -24,7 +24,6 @@ const getBaseSession = (t: TFunc) => z.object({
 /** Single session schema — includes platform, type, videoUrl, slidesUrl */
 export const getSessionSchema = (t: TFunc) => getBaseSession(t).extend({
   type: z.enum(['full', 'half']),
-  platform: z.enum(['zoom', 'google']),
   title: z.string().min(3, t("validation.min", { count: 3 })),
   sessionDate: z.string().min(1, t("validation.required")),
   duration: z.string().min(1, t("validation.required")),

@@ -12,15 +12,10 @@ export const getRegisterSchema = (t: (key: string, options?: any) => string) =>
     //         (val) => !val || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val),
     //         { message: t("validation.email") }
     //       ),
-    codeCountry: z.string().min(1, t("validation.required")),
-    phone: z
-      .string()
-      .min(7, t("validation.min", { count: 7 }))
-      .max(15, t("validation.max", { count: 15 })),
-    parentNumber: z
-      .string()
-      .min(7, t("validation.min", { count: 7 }))
-      .max(15, t("validation.max", { count: 15 })),
+    email: z.string().optional().or(z.literal('')).refine((value) => !value || z.string().email().safeParse(value).success, t("validation.email")),
+    codeCountry: z.string().optional().or(z.literal('')),
+    phone: z.string().optional().or(z.literal('')),
+    parentNumber: z.string().optional().or(z.literal('')),
     rankId: z.string().min(1, t("validation.required")),
     stageId: z.string().optional(),
     birth_date: z
@@ -50,9 +45,13 @@ export const getRegisterSchema = (t: (key: string, options?: any) => string) =>
   })
   .superRefine((data, ctx) => {
     const { codeCountry, phone, parentNumber } = data;
+
+    if (!data.email?.trim() && !phone?.trim()) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: t("validation.required"), path: ["phone"] });
+    }
     
     // Check if phone only contains digits
-    if (!/^[0-9]+$/.test(phone)) {
+    if (phone && !/^[0-9]+$/.test(phone)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: t("validation.invalidPhone"),
@@ -104,7 +103,7 @@ export const getRegisterSchema = (t: (key: string, options?: any) => string) =>
       }
     }
 
-    if (codeCountry === "+20") {
+    if (phone && codeCountry === "+20") {
       // Egypt: starts with 01 (11 digits) or 1 (10 digits)
       const reg = /^(01)[0125][0-9]{8}$|^(1)[0125][0-9]{8}$/;
       if (!reg.test(phone)) {
@@ -114,7 +113,7 @@ export const getRegisterSchema = (t: (key: string, options?: any) => string) =>
           path: ["phone"],
         });
       }
-    } else if (codeCountry === "+966") {
+    } else if (phone && codeCountry === "+966") {
       // Saudi Arabia: starts with 5 (9 digits) or 05 (10 digits)
       const reg = /^(05|5)[0-9]{8}$/;
       if (!reg.test(phone)) {
@@ -124,7 +123,7 @@ export const getRegisterSchema = (t: (key: string, options?: any) => string) =>
           path: ["phone"],
         });
       }
-    } else if (codeCountry === "+971") {
+    } else if (phone && codeCountry === "+971") {
       // UAE: starts with 5 (9 digits) or 05 (10 digits)
       const reg = /^(05|5)[0-9]{8}$/;
       if (!reg.test(phone)) {
@@ -134,7 +133,7 @@ export const getRegisterSchema = (t: (key: string, options?: any) => string) =>
           path: ["phone"],
         });
       }
-    } else if (codeCountry === "+965") {
+    } else if (phone && codeCountry === "+965") {
       // Kuwait: starts with 5, 6, 9 (8 digits)
       const reg = /^[569][0-9]{7}$/;
       if (!reg.test(phone)) {
@@ -144,7 +143,7 @@ export const getRegisterSchema = (t: (key: string, options?: any) => string) =>
           path: ["phone"],
         });
       }
-    } else {
+    } else if (phone) {
       // General fallback validation
       if (phone.length < 7 || phone.length > 15) {
         ctx.addIssue({

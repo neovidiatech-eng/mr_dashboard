@@ -118,7 +118,7 @@ export default function Login({ onLoginSuccess }: LoginProps) {
         {/* Username */}
         <div className="space-y-2">
           <label className="block text-sm font-bold text-gray-700 mx-1">
-            {t("username") || "Username"}
+            {language === "ar" ? "رقم الهاتف أو البريد الإلكتروني" : "Phone number or email"}
           </label>
           <div className="relative group">
             <div className={`absolute ${language === "ar" ? "right" : "left"}-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors`}>
@@ -129,7 +129,7 @@ export default function Login({ onLoginSuccess }: LoginProps) {
               {...register("username")}
               className={`w-full ${language === "ar" ? "pr-14 pl-5" : "pl-14 pr-5"} py-4 bg-gray-50/50 border ${errors.username ? "border-red-400" : "border-gray-200"
                 } rounded-2xl focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all duration-300 text-gray-900 font-medium placeholder:text-gray-400`}
-              placeholder="01xxxxxxxxx"
+              placeholder={language === "ar" ? "رقم الهاتف أو البريد الإلكتروني" : "Phone number or email"}
               dir="ltr"
             />
           </div>

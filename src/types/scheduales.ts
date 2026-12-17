@@ -11,12 +11,12 @@ export interface CreateSchedulePayload {
     courseId: string;
     title: string;
     description: string;
-    link: string;
+    link?: string;
     notes: string;
     start_time: string;
     type: ScheduleType;
     notification_Time: string;
-    platform: string;
+    platform?: string;
     language: string;
     videoUrl?: string;
     slidesUrl?: string;
@@ -28,7 +28,7 @@ export interface CreateSchedulePayload {
 export interface UpdateSchedulePayload {
     title: string;
     description: string;
-    link: string;
+    link?: string;
     notes: string;
     status: string;
     start_time: string;

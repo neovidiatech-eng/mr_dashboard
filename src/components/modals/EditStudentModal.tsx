@@ -47,19 +47,7 @@ export default function EditStudentModal({
     defaultValues: studentData || undefined,
   });
 
-  const nameValue = watch("name");
   const rankIdValue = watch("rankId");
-
-  useEffect(() => {
-    if (nameValue) {
-      const formattedName = nameValue.toLowerCase().replace(/\s+/g, ".");
-      setValue("email", `${formattedName}@mr-mahmoud.com`, {
-        shouldValidate: true,
-      });
-    } else {
-      setValue("email", "");
-    }
-  }, [nameValue, setValue]);
 
   useEffect(() => {
     if (isOpen && studentData) {
@@ -195,25 +183,17 @@ export default function EditStudentModal({
 
               <div className="text-start">
                 <label className="flex items-center gap-2 text-[11px] font-bold text-gray-400 mb-2 uppercase tracking-wider">
-                  {t("email")} *
+                  {t("email")}
                 </label>
                 <div className="relative flex items-center">
                   <input
-                    type="text"
-                    value={
-                      nameValue
-                        ? nameValue.toLowerCase().replace(/\s+/g, ".")
-                        : ""
-                    }
-                    disabled
+                    type="email"
+                    {...register("email")}
+                    placeholder="student@example.com"
                     placeholder="ex :- student_name"
                     className={`w-full px-4 py-3 bg-gray-100 border border-transparent focus:bg-white focus:border-indigo-100 rounded-2xl text-sm font-bold text-gray-500 outline-none ring-2 ${errors.email ? "ring-red-500/20" : "ring-transparent"} focus:ring-indigo-500/10 transition-all placeholder:text-gray-300 pr-24 ltr:pr-24 rtl:pl-24 cursor-not-allowed`}
                     dir="ltr"
                   />
-                  <input type="hidden" {...register("email")} />
-                  <span className="absolute right-4 text-gray-400 font-medium text-sm pointer-events-none select-none ltr:right-4 rtl:left-4">
-                    @mr-mahmoud.com
-                  </span>
                 </div>
                 {errors.email && (
                   <p className="text-[10px] text-red-500 mt-1 ml-2 font-bold">
@@ -296,7 +276,7 @@ export default function EditStudentModal({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="text-start">
                 <label className="flex items-center gap-2 text-[11px] font-bold text-gray-400 mb-2 uppercase tracking-wider">
-                  {t("phone")} *
+                  {t("phone")}
                 </label>
                 <input
                   type="tel"

@@ -93,6 +93,7 @@ export interface DashboardNextSchedule {
     description: string;
     notes: string;
     link: string;
+    roomName?: string;
     status: string;
     createdAt: string;
     platform: string;

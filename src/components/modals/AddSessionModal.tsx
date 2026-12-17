@@ -5,7 +5,6 @@ import {
   Video,
   AlertCircle,
   Calendar,
-  MonitorPlay,
   AlertTriangle,
   BookOpen,
   Layers,
@@ -37,7 +36,6 @@ import { useTranslation } from 'react-i18next';
 // Sub-components
 import StudentPlanCard from './add-session/StudentPlanCard';
 import SchedulingSettings from './add-session/SchedulingSettings';
-import PlatformSelector from './add-session/PlatformSelector';
 import SessionPreview from './add-session/SessionPreview';
 import ModalStyles from './add-session/ModalStyles';
 import { getStudents } from '../../features/admin/services/StudentServices';
@@ -123,8 +121,6 @@ export default function AddSessionModal({
       title: '',
       description: '',
       notes: '',
-      platform: 'zoom',
-      link: '',
       sessionDate: new Date().toISOString().split('T')[0],
       startTime: '14:00',
       endTime: '15:00',
@@ -142,7 +138,6 @@ export default function AddSessionModal({
   const watchStudentIds = (watch('studentIds') as string[]) || [];
   const watchType = watch('type');
   const watchStartTime = watch('startTime');
-  const watchPlatform = watch('platform');
 
   const [groupStudentSearch, setGroupStudentSearch] = useState('');
 
@@ -690,29 +685,8 @@ export default function AddSessionModal({
               errors={errors}
             />
 
-            {/* Link + Video + Slides */}
+            {/* Video + Slides */}
             <div className="grid grid-cols-1 gap-5 mb-6">
-              {/* Link */}
-              <div>
-                <label className="label">
-                  <MonitorPlay className="w-3.5 h-3.5" />
-                  {t('meetingLink')}
-                </label>
-
-                <input
-                  type="url"
-                  {...register('link')}
-                  placeholder="https://zoom.us/j/..."
-                  className="input"
-                />
-
-                {errors.link && (
-                  <p className="error-text">
-                    {errors.link.message as string}
-                  </p>
-                )}
-              </div>
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
                   {/* Video */}
                   {/* <div>
@@ -798,11 +772,6 @@ export default function AddSessionModal({
                 </p>
               )}
             </div>
-
-            <PlatformSelector
-              watchPlatform={watchPlatform}
-              setValue={setValue}
-            />
 
             {/* Footer Buttons */}
             <div className="flex items-center justify-end gap-4">

@@ -4,9 +4,9 @@ type TFunc = (key: string, options?: any) => string;
 
 export const getStudentSchema = (t: TFunc) => z.object({
   name: z.string().min(3, t("validation.min", { count: 3 })).max(32, t("validation.max", { count: 32 })),
-  email: z.string().email().optional(),
-  phone_code: z.string().min(1, t("validation.required")),
-  phone: z.string().min(1, t("validation.required")),
+  email: z.string().optional().or(z.literal('')).refine((value) => !value || z.string().email().safeParse(value).success, t("validation.email")),
+  phone_code: z.string().optional().or(z.literal('')),
+  phone: z.string().optional().or(z.literal('')),
   gender: z.enum(['male', 'female']),
   type: z.enum(['online', 'onsite']),
   birthDate: z.string().optional().or(z.literal('')),
@@ -24,7 +24,11 @@ export const getStudentSchema = (t: TFunc) => z.object({
 }).superRefine((data, ctx) => {
   const { phone_code, phone, password, confirmPassword } = data;
 
-  if (phone) {
+  if (!data.email?.trim() && !phone?.trim()) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: t("validation.required"), path: ["phone"] });
+  }
+
+  if (phone?.trim()) {
     if (!/^[0-9]+$/.test(phone)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

@@ -781,8 +781,8 @@ export default function Students() {
             ? {
                 id: selectedStudent.id,
                 name: selectedStudent.user.name,
-                email: selectedStudent.user.email,
-                phone: selectedStudent.user.phone,
+                email: selectedStudent.user.email || "",
+                phone: selectedStudent.user.phone || "",
                 phone_code: selectedStudent.user.code_country,
                 country: selectedStudent.country
                   ? selectedStudent.country.toLowerCase()

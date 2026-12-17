@@ -122,14 +122,12 @@ export default function Sessions() {
           teacherId: data.teacherId,
           courseId: data.courseId,
           title: data.title,
-          link: data.link || "",
           notes: data.notes || "",
           start_time: new Date(
             `${data.sessionDate}T${data.startTime}`,
           ).toISOString(),
           type: data.type,
           notification_Time: data.notification_Time || "10",
-          platform: data.platform,
           language: data.language,
           video: data.video,
           slides: data.slides,
@@ -164,7 +162,6 @@ export default function Sessions() {
         const batchPayload: any = {
           teacherId: formData.teacherId,
           courseId: formData.courseId,
-          link: formData.link || "",
           notes: formData.notes || "",
           startTime: formData.startTime || "00:00",
           days: formData.selectedDays as DayOfWeek[],

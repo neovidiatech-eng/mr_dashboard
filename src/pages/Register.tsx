@@ -92,6 +92,7 @@ export default function Register() {
     mode: "onChange",
     defaultValues: {
       name: "",
+      email: "",
       phone: "",
       parentNumber: "",
       // email: "",
@@ -306,6 +307,11 @@ export default function Register() {
               </div>
 
               {/* Email */}
+              <div className="space-y-2">
+                <label className="block text-sm font-bold text-gray-700 mx-1">{t("email")}</label>
+                <Input type="email" {...register("email")} placeholder="student@example.com" status={errors.email ? "error" : ""} />
+                {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
+              </div>
               {/*  {tab === "signUpbyEmail" && (
               <div className="space-y-2 animate-in fade-in zoom-in-95 duration-300">
                 <label className="block text-sm font-bold text-gray-700 mx-1">
@@ -336,7 +342,7 @@ export default function Register() {
               {/* Phone and Country Code */}
               <div className="space-y-2">
                 <label className="block text-sm font-bold text-gray-700 mx-1">
-                  {t("phoneNumber")} *
+                  {t("phoneNumber")}
                 </label>
                 <div className="flex gap-3" dir="ltr">
                   <Controller

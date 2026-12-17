@@ -203,7 +203,7 @@ export default function ViewStudentModal({ isOpen, onClose, studentData: initial
                 </div>
                 <div>
                   <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">{t('email')}</p>
-                  <p className="text-sm font-bold text-gray-800 break-all">{studentData.user.email}</p>
+                  <p className="text-sm font-bold text-gray-800 break-all">{studentData.user.email || "-"}</p>
                 </div>
               </div>
 
@@ -214,7 +214,7 @@ export default function ViewStudentModal({ isOpen, onClose, studentData: initial
                 <div>
                   <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">{t('phone')}</p>
                   <WhatsAppPhone
-                    phone={`${studentData.user.code_country} ${studentData.user.phone}`}
+                    phone={studentData.user.phone ? `${studentData.user.code_country || ""} ${studentData.user.phone}` : "-"}
                     className="text-sm font-bold text-gray-800"
                   />
                 </div>
