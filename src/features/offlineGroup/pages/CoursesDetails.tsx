@@ -84,7 +84,7 @@ export const formatMediaUrl = (path?: string | null): string => {
     .split("/")
     .map((seg) => encodeURIComponent(seg))
     .join("/");
-  return `${baseURL}/${encodedSegments}`;
+  return `${baseURL}${encodedSegments}`;
 };
 
 export default function CoursesDetails() {
