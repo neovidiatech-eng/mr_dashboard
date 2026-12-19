@@ -123,8 +123,7 @@ export default function Students() {
   const { mutateAsync: deleteStudent } = useDeleteStudent();
   const { data: plansData } = usePlans();
   const { confirm, ConfirmDialog } = useConfirm();
-  console.log({t:t("course")});
-  const stats = useMemo(
+   const stats = useMemo(
     () => [
       {
         id: "total",

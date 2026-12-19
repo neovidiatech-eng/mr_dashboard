@@ -38,14 +38,22 @@ export default function AddStudentModal({ isOpen, onClose, onSubmit }: AddStuden
       type: 'online',
       country: 'Egypt',
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      parentNumber: '',
     }
   });
-  console.log(errors);
   
 
   const rankIdValue = watch('rankId');
   const { data: coursesData } = useCourses(1, 20, rankIdValue);
   const startingCourseIdValue = watch('startingCourseId');
+  const nameValue = watch('name');
+  const formattedEmailPrefix = nameValue ? nameValue.trim().toLowerCase().replace(/\s+/g, '.') : '';
+
+  useEffect(() => {
+    setValue('email', formattedEmailPrefix ? `${formattedEmailPrefix}@mr-mahmoud.com` : '', {
+      shouldValidate: true,
+    });
+  }, [formattedEmailPrefix, setValue]);
 
   const onFormSubmit = async (data: StudentFormData) => {
     const isSuccess = await onSubmit({ ...data, image: imageFile });
@@ -191,12 +199,17 @@ export default function AddStudentModal({ isOpen, onClose, onSubmit }: AddStuden
                 </label>
                 <div className="relative flex items-center">
                   <input
-                    type="email"
-                    {...register('email')}
-                    placeholder="student@example.com"
-                    className={`w-full px-4 py-3 bg-gray-100 border border-transparent focus:bg-white focus:border-indigo-100 rounded-2xl text-sm font-bold text-gray-500 outline-none ring-2 ${errors.email ? 'ring-red-500/20' : 'ring-transparent'} focus:ring-indigo-500/10 transition-all placeholder:text-gray-300 pr-24 ltr:pr-24 rtl:pl-24 cursor-not-allowed`}
+                    type="text"
+                    value={formattedEmailPrefix}
+                    disabled
+                    placeholder="student"
+                    className={`w-full px-4 py-3 bg-gray-100 border border-transparent rounded-2xl text-sm font-bold text-gray-500 outline-none ring-2 ${errors.email ? 'ring-red-500/20' : 'ring-transparent'} transition-all placeholder:text-gray-300 pr-36 cursor-not-allowed`}
                     dir="ltr"
                   />
+                  <input type="hidden" {...register('email')} />
+                  <span className="absolute right-4 text-gray-400 font-medium text-sm pointer-events-none select-none">
+                    @mr-mahmoud.com
+                  </span>
                 </div>
                 {errors.email && <p className="text-[10px] text-red-500 mt-1 ml-2 font-bold">{errors.email.message}</p>}
               </div>
@@ -257,10 +270,16 @@ export default function AddStudentModal({ isOpen, onClose, onSubmit }: AddStuden
                 control={control}
                 render={({ field }) => (
                   <div className="text-start">
-                    <label className="flex items-center gap-2 text-[11px] font-bold text-gray-400 mb-2 uppercase tracking-wider">{t('parentPhone')}</label>
+                    <label className="flex items-center gap-2 text-[11px] font-bold text-gray-400 mb-2 uppercase tracking-wider">
+                      {t('parentPhone')}
+                      <span className="text-[10px] font-medium text-gray-400 normal-case">
+                        ({isAr ? 'اختياري' : 'Optional'})
+                      </span>
+                    </label>
                     <input
                       type="tel"
                       {...field}
+                      value={field.value || ''}
                       placeholder="ex :- 01091536978"
                       className="w-full px-4 py-3 bg-gray-50 border border-transparent focus:bg-white focus:border-indigo-100 rounded-2xl text-sm font-bold text-gray-700 outline-none ring-2 ring-transparent focus:ring-indigo-500/10 transition-all placeholder:text-gray-300"
                       dir="ltr"

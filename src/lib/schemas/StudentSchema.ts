@@ -20,7 +20,7 @@ export const getStudentSchema = (t: TFunc) => z.object({
   timezone: z.string().optional(),
   startingCourseId: z.string().optional(),
   startingLectureId: z.string().optional(),
-  parentNumber: z.string().optional(),
+  parentNumber: z.string().optional().or(z.literal('')),
 }).superRefine((data, ctx) => {
   const { phone_code, phone, password, confirmPassword } = data;
 
