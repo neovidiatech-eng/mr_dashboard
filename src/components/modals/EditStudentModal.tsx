@@ -48,12 +48,25 @@ export default function EditStudentModal({
   });
 
   const rankIdValue = watch("rankId");
+  const nameValue = watch("name");
+  const formattedEmailPrefix = nameValue
+    ? nameValue.trim().toLowerCase().replace(/\s+/g, ".")
+    : "";
 
   useEffect(() => {
     if (isOpen && studentData) {
       reset(studentData);
     }
   }, [isOpen, studentData, reset]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setValue(
+      "email",
+      formattedEmailPrefix ? `${formattedEmailPrefix}@mr-mahmoud.com` : "",
+      { shouldValidate: true },
+    );
+  }, [isOpen, formattedEmailPrefix, setValue]);
 
   if (!isOpen || !studentData) return null;
 
@@ -135,7 +148,7 @@ export default function EditStudentModal({
   ];
 
   return (
-    <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-[100] p-4 font-sans transition-all">
+    <div className="fixed inset-0 !mt-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-[100] p-4 font-sans transition-all">
       <div className="bg-white rounded-[28px] shadow-[0_20px_50px_rgba(0,0,0,0.15)] w-full max-w-2xl max-h-[92vh] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-300">
         {/* Header */}
         <div className="px-8 py-5 border-b border-gray-100 flex items-start justify-between bg-white">
@@ -187,13 +200,17 @@ export default function EditStudentModal({
                 </label>
                 <div className="relative flex items-center">
                   <input
-                    type="email"
-                    {...register("email")}
-                    placeholder="student@example.com"
-                    placeholder="ex :- student_name"
-                    className={`w-full px-4 py-3 bg-gray-100 border border-transparent focus:bg-white focus:border-indigo-100 rounded-2xl text-sm font-bold text-gray-500 outline-none ring-2 ${errors.email ? "ring-red-500/20" : "ring-transparent"} focus:ring-indigo-500/10 transition-all placeholder:text-gray-300 pr-24 ltr:pr-24 rtl:pl-24 cursor-not-allowed`}
+                    type="text"
+                    value={formattedEmailPrefix}
+                    disabled
+                    placeholder="student"
+                    className={`w-full px-4 py-3 bg-gray-100 border border-transparent rounded-2xl text-sm font-bold text-gray-500 outline-none ring-2 ${errors.email ? "ring-red-500/20" : "ring-transparent"} transition-all placeholder:text-gray-300 pr-36 cursor-not-allowed`}
                     dir="ltr"
                   />
+                  <input type="hidden" {...register("email")} />
+                  <span className="absolute right-4 text-gray-400 font-medium text-sm pointer-events-none select-none">
+                    @mr-mahmoud.com
+                  </span>
                 </div>
                 {errors.email && (
                   <p className="text-[10px] text-red-500 mt-1 ml-2 font-bold">
@@ -501,6 +518,9 @@ export default function EditStudentModal({
                   <div className="text-start">
                     <label className="flex items-center gap-2 text-[11px] font-bold text-gray-400 mb-2 uppercase tracking-wider">
                       {t("parentPhone")}
+                      <span className="text-[10px] font-medium text-gray-400 normal-case">
+                        ({isAr ? "اختياري" : "Optional"})
+                      </span>
                     </label>
                     <input
                       type="tel"
